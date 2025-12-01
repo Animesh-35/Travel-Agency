@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderly Travel — Tour Packages & Bookings</title>
+  <meta name="description" content="Wanderly Travel — curated tour packages, easy online booking, travel tips and a gallery of destinations." />
+  <style>
+    :root{
+      --accent:#0ea5a4; /* teal */
+      --dark:#0f172a;
+      --muted:#6b7280;
+      --card:#f8fafc;
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);color:var(--dark);line-height:1.5}
+    a{color:var(--accent);text-decoration:none}
+    header{backdrop-filter: blur(6px);position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.7);border-bottom:1px solid rgba(15,23,42,0.04)}
+    .container{max-width:1100px;margin:0 auto;padding:2rem}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
+    .brand .logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    nav ul{display:flex;gap:1rem;align-items:center;margin:0;padding:0;list-style:none}
+    .btn{background:var(--accent);color:white;padding:.6rem .9rem;border-radius:8px;font-weight:600;border:none;cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center;padding:3rem 0}
+    .hero h1{font-size:2.15rem;margin:0}
+    .hero p{color:var(--muted);margin-top:.5rem}
+    .search-card{background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    .search-row{display:flex;gap:.6rem}
+    .search-row input, .search-row select{flex:1;padding:.65rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06)}
+
+    /* Packages */
+    .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem}
+    .card{background:linear-gradient(180deg,white, #fbfdff);padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.05);border:1px solid rgba(15,23,42,0.03)}
+    .card h3{margin:.25rem 0}
+    .price{font-weight:700;color:var(--accent)}
+
+    /* Tips + Gallery */
+    section{padding:2.5rem 0}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+    .tips ul{padding-left:1.1rem}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+    .gallery img{width:100%;height:180px;object-fit:cover;border-radius:10px;cursor:pointer}
+
+    footer{padding:1.6rem 0;color:var(--muted);border-top:1px solid rgba(15,23,42,0.03)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .packages{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .packages{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .search-row{flex-direction:column}
+    }
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:80}
+    .modal.open{display:flex}
+    .modal img{max-width:90%;max-height:80%;border-radius:8px;box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;background:var(--glass);padding:.25rem .5rem;border-radius:999px;font-size:.85rem}
+    input[type="date"]{padding:.6rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06)}
+    .form-row{display:flex;gap:.6rem}
+    label{font-size:.9rem}
+    .inline{display:flex;gap:.6rem;align-items:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <div>Wanderly</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:2px">Travel Agency</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#book">Book</a></li>
+          <li><a href="#tips">Tips</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><button class="btn" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book Now</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="pill">Curated · Safe · Local guides</p>
+        <h1>Discover amazing places — effortless bookings</h1>
+        <p>Hand-picked tour packages, transparent pricing and tips from local experts. Find your next escape — beaches, mountains, cultural cities and more.</p>
+
+        <div class="search-card" style="margin-top:1.1rem">
+          <form onsubmit="event.preventDefault();alert('Search sent — this is a static demo');">
+            <div class="search-row">
+              <input type="text" placeholder="Where do you want to go? (e.g. Goa, Leh, Jaipur)" aria-label="destination" />
+              <select aria-label="travel type">
+                <option>Any trip type</option>
+                <option>Adventure</option>
+                <option>Beach</option>
+                <option>Cultural</option>
+                <option>Relaxation</option>
+              </select>
+              <button class="btn" type="submit">Search</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="margin-top:1rem;display:flex;gap:1rem;align-items:center">
+          <div class="card" style="display:inline-flex;gap:.6rem;align-items:center;padding:.5rem .8rem">
+            <strong>30+</strong><span class="muted">Destinations</span>
+          </div>
+          <div class="card" style="display:inline-flex;gap:.6rem;align-items:center;padding:.5rem .8rem">
+            <strong>1000+</strong><span class="muted">Bookings</span>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3>Featured packages</h3>
+          <div class="packages" style="margin-top:.6rem">
+            <div class="card">
+              <img src="C:\Users\Animesh\Pictures\IMG_1898.PNG" alt="beach" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:.6rem">
+              <h3>Goa Weekend</h3>
+              <div class="muted">3 days · Flights + Hotel</div>
+              <div style="margin-top:.6rem" class="inline"><div class="price">₹7,499</div><button class="btn" style="margin-left:auto" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book</button></div>
+            </div>
+
+            <div class="card">
+              <img src="C:\Users\Animesh\Pictures\IMG_2923.JPG" alt="mountain" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:.6rem">
+              <h3>Himachal Escape</h3>
+              <div class="muted">5 days · Includes guide</div>
+              <div style="margin-top:.6rem" class="inline"><div class="price">₹14,999</div><button class="btn" style="margin-left:auto" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book</button></div>
+            </div>
+
+            <div class="card">
+              <img src="C:\Users\Animesh\Pictures\IMG_1899.JPG" alt="city" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:.6rem">
+              <h3>Rajasthan Culture Trail</h3>
+              <div class="muted">6 days · Heritage stays</div>
+              <div style="margin-top:.6rem" class="inline"><div class="price">₹21,499</div><button class="btn" style="margin-left:auto" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book</button></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="book">
+      <div class="card">
+        <h2>Book your trip</h2>
+        <p class="muted">Fill the form below and we'll reach out to confirm availability and final pricing.</p>
+        <form style="margin-top:1rem" onsubmit="handleBooking(event)">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Your full name" required />
+            <input type="email" id="email" placeholder="Email address" required />
+          </div>
+          <div class="form-row" style="margin-top:.6rem">
+            <input type="tel" id="phone" placeholder="Phone number" required />
+            <input type="text" id="destination" placeholder="Destination (e.g. Goa)" required />
+          </div>
+          <div class="form-row" style="margin-top:.6rem">
+            <input type="date" id="start" required />
+            <select id="duration">
+              <option value="3">3 days</option>
+              <option value="5">5 days</option>
+              <option value="7">7 days</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div style="margin-top:.6rem;display:flex;gap:.6rem;align-items:center">
+            <button class="btn" type="submit">Request Booking</button>
+            <div class="muted">Or call us: <strong style="color:var(--dark)">+91 98765 43210</strong></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="tips" class="two-col">
+      <div class="card tips">
+        <h2>Travel tips</h2>
+        <ul>
+          <li><strong>Pack smart:</strong> roll clothes to save space and bring a small first-aid kit.</li>
+          <li><strong>Local SIM or eSIM:</strong> get connectivity on arrival to use maps and local services.</li>
+          <li><strong>Book early:</strong> popular destinations get full quickly during peak season.</li>
+          <li><strong>Respect local culture:</strong> follow dress codes and local customs.</li>
+          <li><strong>Travel insurance:</strong> always consider comprehensive coverage for international trips.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Why book with us?</h2>
+        <p class="muted">We partner with vetted hotels and local guides, provide 24/7 support during your trip, and aim for transparent pricing with no hidden fees.</p>
+        <ul style="margin-top:.6rem">
+          <li>Secure payments (demo)</li>
+          <li>Flexible cancellation policy</li>
+          <li>Small-group and private tours</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <p class="muted">Click any image to enlarge.</p>
+      <div class="gallery" style="margin-top:.8rem">
+        <img src="C:\Users\Animesh\Pictures\IMG_1901.PNG" alt="Tropical beach" onclick="openModal(this)"/>
+        <img src="C:\Users\Animesh\Pictures\IMG_1900.PNG" alt="Hills" onclick="openModal(this)"/>
+        <img src="C:\Users\Animesh\Pictures\Goa Beach.JPEG" alt="City lights" onclick="openModal(this)"/>
+        <img src="C:\Users\Animesh\Pictures\goo.JPEG" alt="Desert" onclick="openModal(this)"/>
+        <img src="C:\Users\Animesh\Pictures\hh.JPEG" alt="Monuments" onclick="openModal(this)"/>
+        <img src="C:\Users\Animesh\Pictures\ooo.JPEG" alt="Island" onclick="openModal(this)"/>
+      </div>
+    </section>
+
+    <div class="modal" id="modal" onclick="closeModal(event)">
+      <img id="modal-img" src="" alt="expanded" />
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <strong>Wanderly</strong>
+        <div class="muted">© <span id="year"></span> Wanderly Travel · All rights reserved</div>
+      </div>
+      <div class="muted">Support · Privacy · Terms</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function openModal(img){
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modal-img');
+      modalImg.src = img.src;
+      modal.classList.add('open');
+    }
+    function closeModal(e){
+      if(e.target.id === 'modal') document.getElementById('modal').classList.remove('open');
+    }
+
+    function handleBooking(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const dest = document.getElementById('destination').value.trim();
+      if(!name||!email||!dest){alert('Please fill the required fields.');return}
+      alert('Thanks '+name+"! We'll contact you at " + email + ' to confirm the booking details. (Demo)');
+      e.target.reset && e.target.reset();
+    }
+  </script>
+</body>
+</html>
